@@ -1,0 +1,24 @@
+name: compile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          libraries: |
+            - name: MFRC522
+            - name: Keypad
+            - name: Servo
+          sketch-paths: |
+            - smart_gate
+            - prototype/smart_gate_v1
+            - tools/read_card
+            - tools/write_card
